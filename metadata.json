@@ -1,0 +1,6 @@
+{
+  "name": "Estúdio Fluxo",
+  "description": "Estúdio web 24/7 para automação de conteúdo com IA, camadas SVG editáveis, roteiros de vídeo 9:16 e 16:9, e pacote completo para GitHub Pages, GitHub Actions e Hugging Face Spaces.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

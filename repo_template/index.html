@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Estúdio Fluxo — Automação 24/7</title>
+    <meta name="description" content="Painel web responsivo para disparar geração de imagens, vídeos 9:16 e 16:9 e publicação automática via GitHub Actions." />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="brand">Estúdio Fluxo</div>
+        <nav class="nav">
+          <button class="nav-btn active" data-mode="chat">Chat de IA</button>
+          <button class="nav-btn" data-mode="imagem">Gerador de Imagem</button>
+          <button class="nav-btn" data-mode="video">Gerador de Vídeo</button>
+          <button class="nav-btn" data-mode="status">Status &amp; Publicação</button>
+        </nav>
+
+        <div class="github-box">
+          <h2>Conexão GitHub</h2>
+          <p class="hint">Salvo apenas no localStorage do seu navegador.</p>
+          <label>
+            Dono / Organização
+            <input id="gh-owner" type="text" placeholder="seu-usuario" />
+          </label>
+          <label>
+            Repositório
+            <input id="gh-repo" type="text" placeholder="estudio-fluxo" />
+          </label>
+          <label>
+            Branch
+            <input id="gh-branch" type="text" value="main" />
+          </label>
+          <label>
+            Personal Access Token
+            <input id="gh-token" type="password" placeholder="ghp_..." autocomplete="off" />
+          </label>
+          <button id="save-gh" class="btn-secondary">Salvar no navegador</button>
+          <p id="gh-status" class="hint"></p>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <h1 id="mode-title">Chat de IA</h1>
+          <span id="repo-indicator" class="meta-text">Repositório não conectado</span>
+        </header>
+
+        <section id="panel-chat" class="panel active">
+          <div id="chat-log" class="chat-log"></div>
+          <form id="chat-form" class="composer">
+            <input id="chat-input" type="text" placeholder="Peça ideias de vídeos, ganchos virais ou temas..." required />
+            <button type="submit" class="btn-primary">Enviar</button>
+          </form>
+        </section>
+
+        <section id="panel-imagem" class="panel">
+          <form id="image-form" class="card-form">
+            <h2>Solicitar Imagem PNG (Hugging Face Space)</h2>
+            <label>
+              Descrição detalhada da imagem
+              <textarea id="img-prompt" rows="4" placeholder="Ex: Estúdio minimalista com luz natural, câmera cinema sobre mesa de concreto..." required></textarea>
+            </label>
+            <div class="row">
+              <label>
+                Proporção
+                <select id="img-size">
+                  <option value="1024x1024">1:1 Quadrada (1024x1024)</option>
+                  <option value="720x1280">9:16 Vertical (720x1280)</option>
+                  <option value="1280x720">16:9 Horizontal (1280x720)</option>
+                </select>
+              </label>
+            </div>
+            <button type="submit" class="btn-primary">Gravar tarefa de imagem no GitHub</button>
+          </form>
+        </section>
+
+        <section id="panel-video" class="panel">
+          <div id="video-choice" class="card-form">
+            <h2>Escolha o formato antes de gerar</h2>
+            <p class="prompt-question">Você quer um Vídeo Curto [9:16 até 60s para Reels/Shorts] ou Vídeo Longo [16:9 roteirizado para YouTube]?</p>
+            <div class="format-grid">
+              <button type="button" class="format-card" data-format="curto">
+                <strong>Vídeo Curto · 9:16</strong>
+                <span>Até 60 segundos · Reels e YouTube Shorts</span>
+              </button>
+              <button type="button" class="format-card" data-format="longo">
+                <strong>Vídeo Longo · 16:9</strong>
+                <span>Roteirizado completo · YouTube horizontal</span>
+              </button>
+            </div>
+          </div>
+
+          <form id="video-form" class="card-form hidden">
+            <div class="form-head">
+              <h2 id="video-form-title">Novo Vídeo</h2>
+              <button type="button" id="change-video-format" class="btn-link">Trocar formato</button>
+            </div>
+            <label>
+              Tema principal
+              <input id="vid-tema" type="text" placeholder="Ex: 5 ferramentas gratuitas de produtividade com IA em 2027" required />
+            </label>
+            <label>
+              Instruções e tom de voz
+              <textarea id="vid-instrucoes" rows="3" placeholder="Ex: Linguagem direta, exemplos práticos e chamada para comentar."></textarea>
+            </label>
+            <div class="row">
+              <label>
+                Voz de narração (edge-tts)
+                <select id="vid-voz">
+                  <option value="pt-BR-FranciscaNeural">Francisca (Feminina, PT-BR)</option>
+                  <option value="pt-BR-AntonioNeural">Antônio (Masculina, PT-BR)</option>
+                </select>
+              </label>
+              <label>
+                Estilo visual
+                <input id="vid-estilo" type="text" value="editorial cinematográfico, luz natural" />
+              </label>
+            </div>
+            <div class="checks">
+              <label><input id="pub-yt" type="checkbox" checked /> Publicar no YouTube</label>
+              <label><input id="pub-ig" type="checkbox" checked /> Publicar no Instagram</label>
+            </div>
+            <button type="submit" class="btn-primary">Enviar para fila automática</button>
+          </form>
+        </section>
+
+        <section id="panel-status" class="panel">
+          <div class="card-form">
+            <div class="form-head">
+              <h2>Status da Fila (pedidos/tarefa_atual.json)</h2>
+              <button id="refresh-status" type="button" class="btn-secondary">Atualizar do GitHub</button>
+            </div>
+            <pre id="status-json" class="code-box">Carregue o repositório conectado para visualizar a fila atual.</pre>
+          </div>
+          <div class="card-form">
+            <h2>Últimas execuções (GitHub Actions)</h2>
+            <div id="runs-list" class="runs-list">Nenhuma consulta executada ainda.</div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,23 @@
+{
+  "id": "bootstrap-0001",
+  "status": "ocioso",
+  "tipo": "video",
+  "formato": "curto",
+  "proporcao": "9:16",
+  "duracao_alvo_segundos": 45,
+  "tema": "Exemplo inicial — envie uma nova tarefa pela interface web para iniciar a produção automática.",
+  "instrucoes": "Use o painel web conectado ao seu repositório para substituir este arquivo.",
+  "voz_tts": "pt-BR-FranciscaNeural",
+  "estilo_visual": "editorial cinematográfico, iluminação natural, alto contraste",
+  "publicar_youtube": true,
+  "publicar_instagram": true,
+  "roteiro": [],
+  "seo": {
+    "titulo": "",
+    "gancho": "",
+    "legenda": "",
+    "hashtags": []
+  },
+  "criado_em": "2026-12-22T00:00:00Z",
+  "atualizado_em": "2026-12-22T00:00:00Z"
+}
